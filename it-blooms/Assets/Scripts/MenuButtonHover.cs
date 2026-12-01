@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
+[RequireComponent(typeof(Button))]
 public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Настройки плашки")]
@@ -14,6 +16,12 @@ public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     private Vector3 originalScale;
     private Vector3 targetScale;
+    private Button button;
+
+    void Awake()
+    {
+        button = GetComponent<Button>();
+    }
 
     void Start()
     {
@@ -37,6 +45,8 @@ public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // Когда курсор заходит на кнопку
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!button.IsInteractable()) return;
+
         if (highlightImage != null)
         {
             highlightImage.SetActive(true);

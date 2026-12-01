@@ -107,3 +107,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Naninovel-generated Unity assets, editor metadata and local saves
+/Assets/NaninovelData/Transient*
+/Assets/NaninovelData/.nani/Transient*
